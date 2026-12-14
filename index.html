@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse Keys · 节拍轨道</title>
+  </head>
+  <body>
+    <div id="app">
+      <section id="screen-title" class="screen active">
+        <div class="title-wrap">
+          <div class="logo">PULSE <span>KEYS</span></div>
+          <div class="logo-sub">节拍轨道 · 键盘下落式音游</div>
+          <div id="title-prompt" class="blink">按任意键开始</div>
+          <div id="title-progress" class="muted"></div>
+          <div class="title-tip muted">建议使用英文输入法 · 戴耳机游玩体验更好</div>
+        </div>
+      </section>
+
+      <section id="screen-select" class="screen">
+        <header class="bar">
+          <div class="brand">PULSE <span>KEYS</span></div>
+          <div class="hint">↑↓ 选曲 · ←→ / 4 5 6 切换模式 · Enter 开始 · S 设置</div>
+          <button id="btn-settings" class="btn ghost">设置</button>
+        </header>
+        <div class="select-body">
+          <ul id="song-list" class="song-list"></ul>
+          <div id="song-detail" class="detail"></div>
+        </div>
+      </section>
+
+      <section id="screen-settings" class="screen">
+        <header class="bar">
+          <div class="brand">设置</div>
+          <div class="hint">Esc 返回 · 设置自动保存</div>
+          <button id="btn-settings-back" class="btn ghost">返回</button>
+        </header>
+        <div id="settings-body" class="settings-body"></div>
+      </section>
+
+      <section id="screen-game" class="screen">
+        <canvas id="game-canvas"></canvas>
+        <div id="pause-menu" class="overlay hidden">
+          <div class="panel">
+            <h2>已暂停</h2>
+            <button class="btn" data-act="resume">继续 <kbd>Esc</kbd></button>
+            <button class="btn ghost" data-act="retry">重新开始 <kbd>R</kbd></button>
+            <button class="btn ghost" data-act="quit">返回选曲 <kbd>Q</kbd></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-result" class="screen">
+        <div id="result-body" class="result"></div>
+      </section>
+
+      <div id="toast" class="toast"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
